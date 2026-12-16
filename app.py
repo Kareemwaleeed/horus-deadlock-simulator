@@ -14,15 +14,6 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# --- بيانات الفريق ---
-TEAM_MEMBERS = [
-    {"name": "Kareem Waleed", "id": "8251536", "is_leader": True},
-    {"name": "Abdulrahman Mohamed", "id": "8251537", "is_leader": False},
-    {"name": "Saad Elsaeed", "id": "8241272", "is_leader": False},
-    {"name": "Zyad Abdelrazik", "id": "8251314", "is_leader": False},
-    {"name": "Omar Hassan", "id": "8241388", "is_leader": False},
-]
-
 # --- قاموس الترجمة (English / العربية) ---
 TEXTS = {
     "English": {
@@ -32,8 +23,6 @@ TEXTS = {
         "title": "🛡️ Operating Systems — Deadlock Detection & Recovery Studio",
         "subtitle": "Interactive Multi-Instance Deadlock Detection Algorithm, RAG & Wait-For Graph, Step Player, and Recovery Engine",
         "sidebar_header": "🎛️ Simulation Control Panel",
-        "team_header": "👥 Project Team",
-        "leader_tag": "Leader",
         "input_mode": "Input Mode",
         "mode_preset": "Preset Scenarios",
         "mode_custom": "Custom Matrix Builder",
@@ -99,8 +88,6 @@ TEXTS = {
         "title": "🛡️ محاكي اكتشاف وحل الاختناق في أنظمة التشغيل (Deadlock Studio)",
         "subtitle": "محاكاة تفاعلية لخوارزمية اكتشاف الـ Deadlock، ومخطط RAG وWait-For Graph، ومشغل الخطوات، ومحرك فك الاختناق",
         "sidebar_header": "🎛️ لوحة التحكم في المحاكاة",
-        "team_header": "👥 فريق المشروع",
-        "leader_tag": "الليدر",
         "input_mode": "وضع الإدخال",
         "mode_preset": "سيناريوهات جاهزة",
         "mode_custom": "بناء مصفوفة مخصصة",
@@ -182,54 +169,6 @@ st.markdown(
     section[data-testid="stSidebar"] {{
         background-color: #0b1120;
         border-right: 1px solid #1e293b;
-    }}
-
-    .team-card {{
-        direction: {T["dir"]};
-        text-align: {T["align"]};
-        background: rgba(30, 41, 59, 0.55);
-        border: 1px solid rgba(56, 189, 248, 0.22);
-        border-radius: 12px;
-        padding: 12px 14px;
-        margin-top: 8px;
-    }}
-
-    .team-row {{
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 6px 0;
-        border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-        font-size: 0.86rem;
-    }}
-
-    .team-row:last-child {{
-        border-bottom: none;
-    }}
-
-    .team-name {{
-        color: #f1f5f9;
-        font-weight: 600;
-    }}
-
-    .team-id {{
-        font-family: 'JetBrains Mono', monospace;
-        color: #7dd3fc;
-        font-size: 0.8rem;
-        background: rgba(56, 189, 248, 0.12);
-        padding: 2px 7px;
-        border-radius: 6px;
-    }}
-
-    .leader-pill {{
-        background: rgba(52, 211, 153, 0.18);
-        color: #6ee7b7;
-        border: 1px solid rgba(52, 211, 153, 0.35);
-        font-size: 0.7rem;
-        font-weight: 700;
-        padding: 1px 6px;
-        border-radius: 999px;
-        margin-inline-start: 5px;
     }}
 
     .hero-banner {{
@@ -563,20 +502,6 @@ else:
         st.session_state.recovery_log = []
         st.session_state.editor_version += 1
         st.rerun()
-
-# --- بطاقة أعضاء الفريق في الشريط الجانبي ---
-st.sidebar.markdown("---")
-st.sidebar.markdown(f"**{T['team_header']}**")
-team_rows_html = ""
-for member in TEAM_MEMBERS:
-    badge_html = f'<span class="leader-pill">{T["leader_tag"]}</span>' if member["is_leader"] else ""
-    team_rows_html += (
-        f'<div class="team-row">'
-        f'<div><span class="team-name">{member["name"]}</span>{badge_html}</div>'
-        f'<span class="team-id">{member["id"]}</span>'
-        f'</div>'
-    )
-st.sidebar.markdown(f'<div class="team-card">{team_rows_html}</div>', unsafe_allow_html=True)
 
 data = st.session_state.sim_data
 processes = data["processes"]
