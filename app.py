@@ -14,7 +14,14 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-
+# --- بيانات الفريق ---
+TEAM_MEMBERS = [
+    {"name": "Kareem Waleed", "id": "8251536", "is_leader": True},
+    {"name": "Abdulrahman Mohamed", "id": "8251537", "is_leader": False},
+    {"name": "Saad Elsaeed", "id": "8241272", "is_leader": False},
+    {"name": "Zyad Abdelrazik", "id": "8251314", "is_leader": False},
+    {"name": "Omar Hassan", "id": "8241388", "is_leader": False},
+]
 
 # --- قاموس الترجمة (English / العربية) ---
 TEXTS = {
